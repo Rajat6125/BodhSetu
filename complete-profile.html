@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BodhSetu — Complete Your Profile (Step 2 of 2)</title>
-  <meta name="description" content="Complete your profile to personalize government schemes and public services on BodhSetu.">
+  <title>SancharSaarthi — Complete Your Profile (Step 2 of 2)</title>
+  <meta name="description" content="Complete your profile to personalize government schemes and public services on SancharSaarthi.">
   
-  <link rel="icon" type="image/png" href="Project_gallery/BodhSetu.png">
+  <link rel="icon" type="image/png" href="Project_gallery/SancharSaarthi.png">
 
   <!-- Google Fonts: Playfair Display for editorial serif, Noto Serif Devanagari for Hindi identity, Plus Jakarta Sans for UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 
   <style>
     /* ==========================================================================
-       BodhSetu — Sign-Up Flow: Step 2 (Complete Your Profile)
+       SancharSaarthi — Sign-Up Flow: Step 2 (Complete Your Profile)
        Matches Page 1 (register.html) EXACTLY:
        - Preserves the right-column card positioning
        - Keeps left photographic area (woman, cows, blue wall) undisturbed
@@ -1047,16 +1047,16 @@
 
     <!-- Top Brand Bar -->
     <header class="site-top-bar" id="siteTopBar">
-      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="BodhSetu Home">
+      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="SancharSaarthi Home">
         <div class="brand-logo-frame">
-          <img src="Project_gallery/BodhSetu.png" alt="BodhSetu Emblem" class="brand-logo-img">
+          <img src="Project_gallery/SancharSaarthi.png" alt="SancharSaarthi Emblem" class="brand-logo-img">
         </div>
         <div class="brand-text-group">
           <div class="brand-title-row">
-            <span class="brand-title">BodhSetu</span>
+            <span class="brand-title">SancharSaarthi</span>
           </div>
           <span class="brand-tagline">Public services, made understandable</span>
-          <span class="brand-hindi-motto">नियम से <span>बोध</span> तक!</span>
+          <span class="brand-hindi-motto">सूचना से <span>समाधान</span>!</span>
         </div>
       </a>
 
@@ -1352,7 +1352,7 @@
       </div>
       <h2 class="success-title" id="successTitle">Registration Completed!</h2>
       <p class="success-desc">
-        Welcome to BodhSetu, <strong id="successUserName">Citizen</strong>. Your profile has been prepared to match public services and welfare schemes.
+        Welcome to SancharSaarthi, <strong id="successUserName">Citizen</strong>. Your profile has been prepared to match public services and welfare schemes.
       </p>
 
       <div class="success-user-pill" id="successUserPill">
@@ -1376,7 +1376,7 @@
       // 1. Restore Step 1 Data
       let step1Data = {};
       try {
-        const raw = sessionStorage.getItem('bodhsetu_step1_data');
+        const raw = sessionStorage.getItem('sancharsaarthi_step1_data');
         if (raw) {
           step1Data = JSON.parse(raw);
         }
@@ -1394,7 +1394,7 @@
 
       // Restore any previously selected Step 2 draft if user went Back and came forward
       try {
-        const step2Draft = JSON.parse(sessionStorage.getItem('bodhsetu_step2_draft') || '{}');
+        const step2Draft = JSON.parse(sessionStorage.getItem('sancharsaarthi_step2_draft') || '{}');
         if (step2Draft.ageGroup) document.getElementById('ageGroupSelect').value = step2Draft.ageGroup;
         if (step2Draft.preferredLanguage) document.getElementById('languageSelect').value = step2Draft.preferredLanguage;
         if (step2Draft.district) document.getElementById('districtInput').value = step2Draft.district;
@@ -1429,7 +1429,7 @@
           annualIncome: document.getElementById('incomeSelect').value
         };
         try {
-          sessionStorage.setItem('bodhsetu_step2_draft', JSON.stringify(draft));
+          sessionStorage.setItem('sancharsaarthi_step2_draft', JSON.stringify(draft));
         } catch (e) {
           console.warn('Could not save step 2 draft', e);
         }
@@ -1455,7 +1455,7 @@
         completeRegBtn.style.opacity = '0.75';
         completeRegBtn.querySelector('span').textContent = 'Creating Account...';
 
-        const step2Data = JSON.parse(sessionStorage.getItem('bodhsetu_step2_draft') || '{}');
+        const step2Data = JSON.parse(sessionStorage.getItem('sancharsaarthi_step2_draft') || '{}');
 
         // Prepare clean payload for Supabase user_database
         const regPayload = {
@@ -1486,7 +1486,7 @@
           const result = await resp.json();
           if (resp.ok && result.success) {
             insertedSuccessfully = true;
-            if (result.token) localStorage.setItem('bodhsetu_token', result.token);
+            if (result.token) localStorage.setItem('sancharsaarthi_token', result.token);
           } else if (resp.status === 409) {
             alert('An account with this email or mobile number already exists. Redirecting to Sign In.');
             window.location.href = `login.html?contact=${encodeURIComponent(regPayload.contact)}`;
@@ -1536,10 +1536,10 @@
 
         if (insertedSuccessfully) {
           // Clean up draft sessions
-          sessionStorage.removeItem('bodhsetu_step1_data');
-          sessionStorage.removeItem('bodhsetu_step2_draft');
-          sessionStorage.setItem('bodhsetu_just_registered', 'true');
-          sessionStorage.setItem('bodhsetu_login_contact', regPayload.contact);
+          sessionStorage.removeItem('sancharsaarthi_step1_data');
+          sessionStorage.removeItem('sancharsaarthi_step2_draft');
+          sessionStorage.setItem('sancharsaarthi_just_registered', 'true');
+          sessionStorage.setItem('sancharsaarthi_login_contact', regPayload.contact);
 
           // Direct redirect to login page (no screen/modal shown!)
           window.location.href = `login.html?contact=${encodeURIComponent(regPayload.contact)}&registered=true`;
