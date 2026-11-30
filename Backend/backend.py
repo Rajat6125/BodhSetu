@@ -1,5 +1,5 @@
 """
-BodhSetu Backend API Service
+SancharSaarthi Backend API Service
 Flask-based REST API with Supabase integration, JWT authentication,
 and salted password hashing.
 
@@ -58,7 +58,7 @@ SUPABASE_URL = get_clean_env("SUPABASE_URL", "https://ipxqutjnwyilfbletkir.supab
 SUPABASE_KEY = get_clean_env("SUPABASE_KEY", "sb_publishable_F2RHMXsrlRD3OYjfHt-YfQ_0x6Sf9O8")
 SUPABASE_USER_TABLE = get_clean_env("SUPABASE_USER_TABLE", get_clean_env("SUPABASE_TABLE", "user_database"))
 
-JWT_SECRET_KEY = get_clean_env("JWT_SECRET_KEY", "bodhsetu_master_jwt_secret_key_2026")
+JWT_SECRET_KEY = get_clean_env("JWT_SECRET_KEY", "sancharsaarthi_master_jwt_secret_key_2026")
 JWT_EXPIRATION_HOURS = int(get_clean_env("JWT_EXPIRATION_HOURS", 24))
 
 app = Flask(__name__)
@@ -195,7 +195,7 @@ def token_required(f):
 def health_check():
     return jsonify({
         "status": "online",
-        "service": "BodhSetu Backend API",
+        "service": "SancharSaarthi Backend API",
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "supabase_url": SUPABASE_URL,
         "supabase_user_table": SUPABASE_USER_TABLE,
@@ -625,7 +625,7 @@ if __name__ == "__main__":
     debug_mode = get_clean_env("FLASK_DEBUG", "True").lower() in ("true", "1", "yes")
 
     print("\n" + "="*60)
-    print("  BODHSETU AUTH & PROFILE FLASK BACKEND")
+    print("  SANCHARSAARTHI AUTH & PROFILE FLASK BACKEND")
     print("="*60)
     print(f"  • Running on:        http://127.0.0.1:{port}")
     print(f"  • Config Source:     {ENV_FILE}")
