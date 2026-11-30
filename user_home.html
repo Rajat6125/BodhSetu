@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SancharSaarthi — Bridging Policies. Connecting People.</title>
+  <meta name="description" content="Government rules and welfare schemes made easier for everyone. Understand policies in simple language.">
+  
+  <link rel="icon" type="image/png" href="Project_gallery/SancharSaarthi.png">
+
+  <!-- Google Fonts: Playfair Display for editorial serif, Noto Serif Devanagari for Hindi brand, Plus Jakarta Sans for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SancharSaarthi — User Home Page Design System
+       Warm, musky, golden-amber, and elegant aesthetic:
+       Rich Cedar: #3A2218 | Terracotta: #C86D3B | Amber Gold: #E6AE55 | Warm Ivory: #FFF8EE
+       ========================================================================== */
+
+    :root {
+      --color-musk-deep: #1A0F0A;
+      --color-musk-base: #281711;
+      --color-cedar: #3E2419;
+      --color-terracotta: #C86D3B;
+      --color-terracotta-hover: #D77A46;
+      --color-amber-gold: #E6AE55;
+      --color-amber-glow: rgba(230, 174, 85, 0.42);
+      --color-amber-light: #FCE1B3;
+      --color-warm-ivory: #FFF8EE;
+      --color-warm-ivory-soft: #EDE0CE;
+      --color-warm-ivory-muted: #D5C2AC;
+      --color-card-surface: rgba(44, 25, 18, 0.78);
+      --color-border-gold: rgba(230, 174, 85, 0.38);
+      --color-border-subtle: rgba(255, 248, 238, 0.14);
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-hindi: 'Noto Serif Devanagari', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --transition-smooth: 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--color-musk-deep);
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-warm-ivory);
+      background-color: var(--color-musk-deep);
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    input {
+      font-family: inherit;
+      font-size: inherit;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+
+    /* --------------------------------------------------------------------------
+       Cinematic Village Background with only 20% Light Shade
+       -------------------------------------------------------------------------- */
+    .viewport-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-image {
+      position: absolute;
+      inset: 0;
+      background-image: url('Project_gallery/Wallpaper_3.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      width: 100%;
+      height: 100%;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.01);
+    }
+
+    /* 20% Pure Shade Overlay as requested */
+    .bg-shade-20 {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 10, 6, 0.20);
+    }
+
+    /* Elegant Golden Lotus Outline in Bottom Right */
+    .corner-lotus-flourish {
+      position: absolute;
+      right: -25px;
+      bottom: -25px;
+      width: clamp(240px, 30vw, 380px);
+      height: clamp(240px, 30vw, 380px);
+      pointer-events: none;
+      opacity: 0.28;
+      z-index: 1;
+      filter: drop-shadow(0 0 12px rgba(230, 174, 85, 0.15));
+    }
+
+    /* --------------------------------------------------------------------------
+       Layout Structure
+       -------------------------------------------------------------------------- */
+    .page-layout {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* --------------------------------------------------------------------------
+       Header & Elegant Brand Bar
+       -------------------------------------------------------------------------- */
+    .site-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(1rem, 2.4vh, 1.6rem) clamp(1.5rem, 5vw, 4.5rem);
+      box-sizing: border-box;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.95rem;
+      text-decoration: none;
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .brand-group:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    /* Official SancharSaarthi Logo Emblem Frame */
+    .brand-logo-frame {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 248, 238, 0.10);
+      border: 1px solid var(--color-border-gold);
+      padding: 4px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .brand-group:hover .brand-logo-frame {
+      border-color: var(--color-amber-gold);
+      box-shadow: 0 6px 20px var(--color-amber-glow);
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    .brand-title-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .brand-name-en {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--color-warm-ivory);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-divider {
+      color: var(--color-amber-gold);
+      opacity: 0.75;
+      font-weight: 300;
+      font-size: 1.25rem;
+    }
+
+    .brand-name-hi {
+      font-family: var(--font-hindi);
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      font-weight: 600;
+      color: var(--color-amber-gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Center Navigation links */
+    .nav-center-links {
+      display: none;
+      align-items: center;
+      gap: clamp(1.6rem, 2.8vw, 2.6rem);
+    }
+
+    @media (min-width: 860px) {
+      .nav-center-links {
+        display: flex;
+      }
+    }
+
+    .nav-item {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-warm-ivory-soft);
+      position: relative;
+      padding: 0.35rem 0;
+      letter-spacing: 0.01em;
+      transition: color var(--transition-smooth);
+    }
+
+    .nav-item:hover {
+      color: var(--color-warm-ivory);
+    }
+
+    .nav-item.active {
+      color: var(--color-warm-ivory);
+      font-weight: 600;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-amber-gold), var(--color-terracotta));
+      border-radius: 2px;
+    }
+
+    /* Right Controls */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .lang-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.95rem;
+      background: rgba(44, 25, 18, 0.55);
+      border: 1px solid var(--color-border-gold);
+      border-radius: 999px;
+      color: var(--color-warm-ivory);
+      font-size: 0.85rem;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .lang-pill-btn:hover {
+      background: rgba(65, 36, 26, 0.75);
+      border-color: var(--color-amber-gold);
+      transform: translateY(-1px);
+    }
+
+    .profile-avatar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-terracotta) 0%, #A64E22 100%);
+      border: 1.5px solid var(--color-amber-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-warm-ivory);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .profile-avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px var(--color-amber-glow);
+    }
+
+    /* --------------------------------------------------------------------------
+       Main Hero Content Section (Left-Weighted, Editorial Serif, Rich Musky Tone)
+       -------------------------------------------------------------------------- */
+    .hero-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.8rem, 4.5vh, 4rem) clamp(1.5rem, 5vw, 4.5rem);
+      max-width: 920px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Tagline eyebrow */
+    .hero-tagline-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: clamp(0.85rem, 1.8vh, 1.3rem);
+    }
+
+    .tagline-accent-line {
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-amber-gold), var(--color-terracotta));
+      border-radius: 2px;
+    }
+
+    .tagline-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-amber-gold);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Main Welcome Heading */
+    .hero-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--color-warm-ivory);
+      letter-spacing: -0.018em;
+      margin-bottom: clamp(1rem, 2vh, 1.4rem);
+      text-shadow: 0 3px 20px rgba(18, 10, 6, 0.7);
+    }
+
+    /* Supporting Sentence */
+    .hero-subheading {
+      font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+      line-height: 1.58;
+      color: var(--color-warm-ivory-soft);
+      max-width: 640px;
+      margin-bottom: clamp(1.9rem, 4vh, 2.8rem);
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(18, 10, 6, 0.6);
+    }
+
+    /* --------------------------------------------------------------------------
+       Prominent Chat-Style Search Box
+       Luminous warm ivory capsule with radiant terracotta send button
+       -------------------------------------------------------------------------- */
+    .search-box-form {
+      width: 100%;
+      max-width: 670px;
+      position: relative;
+      margin-bottom: clamp(1.3rem, 2.6vh, 2rem);
+    }
+
+    .search-pill-container {
+      display: flex;
+      align-items: center;
+      background-color: var(--color-warm-ivory);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 0.42rem 0.5rem 0.42rem 1.4rem;
+      box-shadow: 
+        0 16px 45px -8px rgba(18, 10, 6, 0.65),
+        0 4px 16px -2px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .search-pill-container:focus-within {
+      border-color: var(--color-terracotta);
+      box-shadow: 
+        0 18px 50px -8px rgba(18, 10, 6, 0.75),
+        0 0 0 4.5px rgba(200, 109, 59, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .search-lead-icon {
+      color: var(--color-cedar);
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      margin-right: 0.95rem;
+    }
+
+    .search-input-field {
+      flex: 1;
+      height: 50px;
+      font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+      font-weight: 500;
+      color: #2D1A12;
+    }
+
+    .search-input-field::placeholder {
+      color: #8D7769;
+      font-weight: 400;
+    }
+
+    /* Circular Terracotta/Amber Send Button */
+    .search-action-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-terracotta) 0%, #B05527 100%);
+      color: var(--color-warm-ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(200, 109, 59, 0.45);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), filter var(--transition-smooth);
+    }
+
+    .search-action-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(200, 109, 59, 0.65);
+      filter: brightness(1.06);
+    }
+
+    .search-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .search-action-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2.3;
+      transition: transform var(--transition-smooth);
+    }
+
+    .search-action-btn:hover svg {
+      transform: translateX(2px);
+    }
+
+    /* --------------------------------------------------------------------------
+       Example Prompt Suggestion Pills
+       Warm frosted glass with amber accents
+       -------------------------------------------------------------------------- */
+    .prompt-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      max-width: 700px;
+    }
+
+    .prompt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.62rem 1.08rem;
+      background: rgba(44, 25, 18, 0.64);
+      border: 1px solid var(--color-border-gold);
+      border-radius: 999px;
+      color: var(--color-warm-ivory);
+      font-size: 0.88rem;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth), transform var(--transition-smooth), color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .prompt-pill:hover {
+      background: rgba(68, 38, 28, 0.88);
+      border-color: var(--color-amber-gold);
+      color: var(--color-amber-light);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 20px rgba(230, 174, 85, 0.22);
+    }
+
+    .prompt-pill:active {
+      transform: translateY(0);
+    }
+
+    .pill-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-amber-gold);
+      flex-shrink: 0;
+      transition: transform var(--transition-smooth);
+    }
+
+    .prompt-pill:hover .pill-icon {
+      transform: scale(1.1);
+    }
+
+    /* --------------------------------------------------------------------------
+       Footer / Grounding Trust Line
+       -------------------------------------------------------------------------- */
+    .site-footer {
+      width: 100%;
+      padding: clamp(0.9rem, 2vh, 1.4rem) clamp(1.5rem, 5vw, 4.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .grounded-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--color-amber-light);
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0.95;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .grounded-badge svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-amber-gold);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .hero-heading {
+        font-size: 2.25rem;
+      }
+      .hero-subheading {
+        font-size: 1rem;
+      }
+      .search-pill-container {
+        padding: 0.38rem 0.45rem 0.38rem 1.1rem;
+      }
+      .search-input-field {
+        height: 44px;
+        font-size: 0.94rem;
+      }
+      .search-action-btn {
+        width: 42px;
+        height: 42px;
+      }
+      .prompt-pill {
+        padding: 0.52rem 0.9rem;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Layer with only 20% Shade -->
+  <div class="viewport-background" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-shade-20"></div>
+
+    <!-- Elegant Golden Lotus Flourish in Corner -->
+    <svg class="corner-lotus-flourish" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M150 280C210 280 270 230 280 150C250 210 210 250 150 280Z" stroke="#E6AE55" stroke-width="1.4"/>
+      <path d="M150 280C90 280 30 230 20 150C50 210 90 250 150 280Z" stroke="#E6AE55" stroke-width="1.4"/>
+      <path d="M150 280C170 210 220 160 270 140C230 190 190 240 150 280Z" stroke="#E6AE55" stroke-width="1.2"/>
+      <path d="M150 280C130 210 80 160 30 140C70 190 110 240 150 280Z" stroke="#E6AE55" stroke-width="1.2"/>
+      <path d="M150 280C150 190 190 120 230 90C200 160 170 220 150 280Z" stroke="#E6AE55" stroke-width="1"/>
+      <path d="M150 280C150 190 110 120 70 90C100 160 130 220 150 280Z" stroke="#E6AE55" stroke-width="1"/>
+      <circle cx="150" cy="280" r="120" stroke="#E6AE55" stroke-width="0.8" stroke-dasharray="3 4"/>
+    </svg>
+  </div>
+
+  <div class="page-layout">
+
+    <!-- Header Navigation Area -->
+    <header class="site-header">
+      <!-- SancharSaarthi Branding with Official Logo -->
+      <a href="user_home.html" class="brand-group" aria-label="SancharSaarthi Home">
+        <div class="brand-logo-frame">
+          <img src="Project_gallery/SancharSaarthi.png" alt="SancharSaarthi Emblem" class="brand-logo-img">
+        </div>
+
+        <div class="brand-title-wrap">
+          <span class="brand-name-en">SancharSaarthi</span>
+          <span class="brand-divider">|</span>
+          <span class="brand-name-hi">संचारसारथी</span>
+        </div>
+      </a>
+
+      <!-- Minimal Navigation Menu -->
+      <nav class="nav-center-links" aria-label="Main Navigation">
+        <a href="user_home.html" class="nav-item active" aria-current="page">Home</a>
+        <a href="#" class="nav-item" onclick="return false;">Explore Policies</a>
+        <a href="#" class="nav-item" onclick="return false;">My Updates</a>
+        <a href="#" class="nav-item" onclick="return false;">Saved</a>
+      </nav>
+
+      <!-- Language & User Controls -->
+      <div class="header-actions">
+        <button type="button" class="lang-pill-btn" aria-label="Language options" title="Language selection">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>English / हिन्दी</span>
+        </button>
+
+        <button type="button" class="profile-avatar-btn" id="userAvatarBtn" aria-label="Citizen Account" title="Citizen Account">
+          <span id="userInitialText">C</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Content -->
+    <main class="hero-main" id="mainContent">
+
+      <!-- Eyebrow Tagline -->
+      <div class="hero-tagline-eyebrow">
+        <span class="tagline-accent-line" aria-hidden="true"></span>
+        <span class="tagline-text">BRIDGING POLICIES. CONNECTING PEOPLE.</span>
+      </div>
+
+      <!-- Welcoming Heading -->
+      <h1 class="hero-heading">
+        Government rules,<br>
+        made easier for everyone.
+      </h1>
+
+      <!-- Supporting Sentence -->
+      <p class="hero-subheading">
+        Understand policies, discover schemes, and know what matters to you — in simple language.
+      </p>
+
+      <!-- Prominent Chat-Style Search Box -->
+      <form class="search-box-form" id="searchQuestionForm" novalidate>
+        <div class="search-pill-container">
+          <!-- Search Lead Icon -->
+          <svg class="search-lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+
+          <!-- Input Element -->
+          <input 
+            type="text" 
+            id="questionInput" 
+            class="search-input-field" 
+            placeholder="Ask about a government rule or scheme..." 
+            autocomplete="off" 
+            aria-label="Ask about a government rule or scheme"
+            required
+          >
+
+          <!-- Circular Terracotta Arrow Button -->
+          <button type="submit" class="search-action-btn" id="searchSubmitBtn" aria-label="Send question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Example Prompts Underneath -->
+      <div class="prompt-pills-row" aria-label="Example prompt suggestions">
+        <button type="button" class="prompt-pill" data-prompt="Explain a government scheme">
+          <!-- Document icon -->
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Explain a government scheme</span>
+        </button>
+
+        <button type="button" class="prompt-pill" data-prompt="What does this notification mean?">
+          <!-- Bell / Notification icon -->
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>What does this notification mean?</span>
+        </button>
+
+        <button type="button" class="prompt-pill" data-prompt="Which documents do I need?">
+          <!-- Checklist icon -->
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="9 15 11 17 15 13"></polyline>
+          </svg>
+          <span>Which documents do I need?</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Elegant Footer -->
+    <footer class="site-footer">
+      <div class="grounded-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>Answers grounded in official sources</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Client-side Interaction Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchForm = document.getElementById('searchQuestionForm');
+      const questionInput = document.getElementById('questionInput');
+      const promptPills = document.querySelectorAll('.prompt-pill');
+      const userInitialText = document.getElementById('userInitialText');
+
+      // 1. Populate user initial if citizen is signed in
+      try {
+        const storedUser = JSON.parse(localStorage.getItem('sancharsaarthi_user') || sessionStorage.getItem('sancharsaarthi_user') || '{}');
+        const name = storedUser.full_name || localStorage.getItem('sancharsaarthi_registered_name') || '';
+        if (name && name.trim()) {
+          userInitialText.textContent = name.trim().charAt(0).toUpperCase();
+        }
+      } catch (err) {
+        console.warn('Could not read user profile for avatar initial', err);
+      }
+
+      // 2. Navigation Handler to chat.html
+      function submitQuestion(questionText) {
+        const cleanQuestion = (questionText || '').trim();
+        if (!cleanQuestion) {
+          questionInput.focus();
+          return;
+        }
+
+        // Preserve question in sessionStorage as well as URL query parameter
+        try {
+          sessionStorage.setItem('sancharsaarthi_pending_question', cleanQuestion);
+        } catch (e) {
+          console.warn('sessionStorage write error', e);
+        }
+
+        // Navigate to chat.html with query parameter
+        window.location.href = `chat.html?q=${encodeURIComponent(cleanQuestion)}`;
+      }
+
+      // 3. Form Submit Interaction (Enter key or arrow button)
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitQuestion(questionInput.value);
+      });
+
+      // 4. Click handlers for suggestion pills
+      promptPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const prompt = pill.getAttribute('data-prompt');
+          if (prompt) {
+            submitQuestion(prompt);
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

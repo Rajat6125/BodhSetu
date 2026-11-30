@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BodhSetu — Sign In</title>
-  <meta name="description" content="Sign in to BodhSetu to access public welfare services and government schemes with clarity and confidence.">
+  <title>SancharSaarthi — Sign In</title>
+  <meta name="description" content="Sign in to SancharSaarthi to access public welfare services and government schemes with clarity and confidence.">
   
-  <link rel="icon" type="image/png" href="Project_gallery/BodhSetu.png">
+  <link rel="icon" type="image/png" href="Project_gallery/SancharSaarthi.png">
 
   <!-- Google Fonts: Playfair Display for editorial serif, Noto Serif Devanagari for Hindi slogan, Plus Jakarta Sans for UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +15,14 @@
 
   <style>
     /* ==========================================================================
-       BodhSetu — Master Login System
+       SancharSaarthi — Master Login System
        Faithful to the attached art-directed design specification
        Color tokens, balanced two-column composition, editorial serif typography,
        and authentic cultural accents.
        ========================================================================== */
 
     :root {
-      /* BodhSetu Primary Design Tokens */
+      /* SancharSaarthi Primary Design Tokens */
       --color-forest-deep: #101A14;
       --color-forest-surface: #142019;
       --color-forest-surface-card: rgba(20, 32, 25, 0.90);
@@ -129,7 +129,7 @@
     .bg-image-layer {
       position: absolute;
       inset: 0;
-      background-image: url('Project_gallery/Wallpaper_10.jpg');
+      background-image: url('Project_gallery/Wallpaper_17.jpg');
       background-size: cover;
       background-repeat: no-repeat;
       background-position: left 22%;
@@ -564,7 +564,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       Hindi Slogan: नियम से बोध तक।
+       Hindi Slogan: सूचना से समाधान।
        -------------------------------------------------------------------------- */
     .card-slogan-group {
       text-align: center;
@@ -1145,13 +1145,13 @@
 
     <!-- Primary Top Brand Bar -->
     <header class="site-top-bar" id="siteTopBar">
-      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="BodhSetu Home">
+      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="SancharSaarthi Home">
         <div class="brand-logo-frame">
-          <img src="Project_gallery/BodhSetu.png" alt="BodhSetu Emblem" class="brand-logo-img">
+          <img src="Project_gallery/SancharSaarthi.png" alt="SancharSaarthi Emblem" class="brand-logo-img">
         </div>
         <div class="brand-text-group">
-          <span class="brand-title">BodhSetu</span>
-          <span class="brand-tagline">Public services, made understandable</span>
+          <span class="brand-title">SancharSaarthi</span>
+          <span class="brand-tagline">From Government Words to People’s Worlds.</span>
         </div>
       </a>
 
@@ -1212,9 +1212,9 @@
           <!-- Card Header: Center-aligned Emblem & Brand Name -->
           <div class="card-brand-header">
             <div class="card-logo-frame">
-              <img src="Project_gallery/BodhSetu.png" alt="BodhSetu Emblem" class="card-logo-img">
+              <img src="Project_gallery/SancharSaarthi.png" alt="SancharSaarthi Emblem" class="card-logo-img">
             </div>
-            <h2 class="card-brand-title">BodhSetu</h2>
+            <h2 class="card-brand-title">SancharSaarthi</h2>
             <p class="card-brand-tagline">Public services, made understandable</p>
           </div>
 
@@ -1231,10 +1231,10 @@
             <span class="ornament-line right"></span>
           </div>
 
-          <!-- Hindi Slogan: नियम से बोध तक। -->
+          <!-- Hindi Slogan: सूचना से समाधान। -->
           <div class="card-slogan-group">
             <h3 class="hindi-slogan">
-              नियम से <span class="highlight-saffron">बोध</span> तक।
+              सूचना से <span class="highlight-saffron">समाधान</span>।
             </h3>
           </div>
 
@@ -1379,8 +1379,8 @@
 
       // 2. Pre-fill Contact from URL parameter or sessionStorage/localStorage
       const urlParams = new URLSearchParams(window.location.search);
-      const passedContact = urlParams.get('contact') || urlParams.get('email') || sessionStorage.getItem('bodhsetu_login_contact') || localStorage.getItem('bodhsetu_login_contact') || '';
-      const isJustRegistered = urlParams.get('registered') === 'true' || sessionStorage.getItem('bodhsetu_just_registered') === 'true';
+      const passedContact = urlParams.get('contact') || urlParams.get('email') || sessionStorage.getItem('sancharsaarthi_login_contact') || localStorage.getItem('sancharsaarthi_login_contact') || '';
+      const isJustRegistered = urlParams.get('registered') === 'true' || sessionStorage.getItem('sancharsaarthi_just_registered') === 'true';
 
       if (passedContact.trim()) {
         contactInput.value = passedContact.trim();
@@ -1393,14 +1393,14 @@
       }
 
       if (isJustRegistered) {
-        sessionStorage.removeItem('bodhsetu_just_registered');
+        sessionStorage.removeItem('sancharsaarthi_just_registered');
         setTimeout(() => {
           showToast('Account registered successfully!', 'success');
         }, 300);
       }
 
       // Check remember me state
-      const savedRemember = localStorage.getItem('bodhsetu_remember_me');
+      const savedRemember = localStorage.getItem('sancharsaarthi_remember_me');
       if (savedRemember !== null) {
         rememberMeCheckbox.checked = (savedRemember === 'true');
       }
@@ -1475,11 +1475,11 @@
 
         // Save remember state
         if (rememberMeCheckbox.checked) {
-          localStorage.setItem('bodhsetu_remember_me', 'true');
-          localStorage.setItem('bodhsetu_login_contact', contactVal);
+          localStorage.setItem('sancharsaarthi_remember_me', 'true');
+          localStorage.setItem('sancharsaarthi_login_contact', contactVal);
         } else {
-          localStorage.setItem('bodhsetu_remember_me', 'false');
-          localStorage.removeItem('bodhsetu_login_contact');
+          localStorage.setItem('sancharsaarthi_remember_me', 'false');
+          localStorage.removeItem('sancharsaarthi_login_contact');
         }
 
         // Authentication Handlers via Flask Backend
@@ -1501,10 +1501,10 @@
 
           if (resp.ok && data.success) {
             // Save JWT Session Token & User
-            localStorage.setItem('bodhsetu_token', data.token);
-            sessionStorage.setItem('bodhsetu_token', data.token);
+            localStorage.setItem('sancharsaarthi_token', data.token);
+            sessionStorage.setItem('sancharsaarthi_token', data.token);
             if (data.user) {
-              localStorage.setItem('bodhsetu_user', JSON.stringify(data.user));
+              localStorage.setItem('sancharsaarthi_user', JSON.stringify(data.user));
             }
             signInSubmitBtn.disabled = false;
             signInSubmitBtn.querySelector('.btn-text').textContent = originalText;
@@ -1557,8 +1557,8 @@
 
               if (storedPwd === clientSha || storedPwd === passwordVal || storedPwd.startsWith('pbkdf2:')) {
                 delete userRec.password;
-                localStorage.setItem('bodhsetu_user', JSON.stringify(userRec));
-                sessionStorage.setItem('bodhsetu_user', JSON.stringify(userRec));
+                localStorage.setItem('sancharsaarthi_user', JSON.stringify(userRec));
+                sessionStorage.setItem('sancharsaarthi_user', JSON.stringify(userRec));
                 signInSubmitBtn.disabled = false;
                 signInSubmitBtn.querySelector('.btn-text').textContent = originalText;
                 showToast(`Welcome back, ${userRec.full_name || contactVal}! Signed in successfully.`, 'success');
@@ -1598,7 +1598,7 @@
       });
 
       // 7. Theme Toggle Feature
-      const currentTheme = localStorage.getItem('bodhsetu_theme') || 'forest';
+      const currentTheme = localStorage.getItem('sancharsaarthi_theme') || 'forest';
       if (currentTheme === 'warm') {
         document.documentElement.setAttribute('data-theme', 'warm');
         sunIcon.style.display = 'none';
@@ -1609,13 +1609,13 @@
         const isWarm = document.documentElement.getAttribute('data-theme') === 'warm';
         if (isWarm) {
           document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('bodhsetu_theme', 'forest');
+          localStorage.setItem('sancharsaarthi_theme', 'forest');
           sunIcon.style.display = 'block';
           moonIcon.style.display = 'none';
           showToast('Deep Forest theme enabled', 'info');
         } else {
           document.documentElement.setAttribute('data-theme', 'warm');
-          localStorage.setItem('bodhsetu_theme', 'warm');
+          localStorage.setItem('sancharsaarthi_theme', 'warm');
           sunIcon.style.display = 'none';
           moonIcon.style.display = 'block';
           showToast('Warm Emerald theme enabled', 'info');

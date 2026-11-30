@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BodhSetu — Create Account (Step 1 of 2)</title>
-  <meta name="description" content="Create your BodhSetu account to get simple, clear guidance on public services, welfare schemes, and your entitlements.">
+  <title>SancharSaarthi — Create Account (Step 1 of 2)</title>
+  <meta name="description" content="Create your SancharSaarthi account to get simple, clear guidance on public services, welfare schemes, and your entitlements.">
   
-  <link rel="icon" type="image/png" href="Project_gallery/BodhSetu.png">
+  <link rel="icon" type="image/png" href="Project_gallery/SancharSaarthi.png">
 
   <!-- Google Fonts: Playfair Display for editorial serif, Noto Serif Devanagari for Hindi identity, Plus Jakarta Sans for UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 
   <style>
     /* ==========================================================================
-       BodhSetu — Sign-Up Flow: Step 1 (Create Account)
+       SancharSaarthi — Sign-Up Flow: Step 1 (Create Account)
        - Compact, no-scroll layout tailored for standard 100vh viewports
        - Merged Email / Mobile unified input
        - Searchable State/UT dropdown
@@ -905,16 +905,16 @@
 
     <!-- Top Brand Bar -->
     <header class="site-top-bar" id="siteTopBar">
-      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="BodhSetu Home">
+      <a href="index.html" class="site-brand-header" id="brandHomeLink" aria-label="SancharSaarthi Home">
         <div class="brand-logo-frame">
-          <img src="Project_gallery/BodhSetu.png" alt="BodhSetu Emblem" class="brand-logo-img">
+          <img src="Project_gallery/SancharSaarthi.png" alt="SancharSaarthi Emblem" class="brand-logo-img">
         </div>
         <div class="brand-text-group">
           <div class="brand-title-row">
-            <span class="brand-title">BodhSetu</span>
+            <span class="brand-title">SancharSaarthi</span>
           </div>
-          <span class="brand-tagline">Public services, made understandable</span>
-          <span class="brand-hindi-motto">नियम से <span>बोध</span> तक!</span>
+          <span class="brand-tagline">From Government Words to People’s Worlds.</span>
+          <span class="brand-hindi-motto">सूचना से <span>समाधान</span>!</span>
         </div>
       </a>
 
@@ -926,10 +926,8 @@
       </div>
     </header>
 
-    <!-- Main Viewport Content: Two-Column Composition -->
     <main class="main-content-grid" id="mainContainer">
 
-      <!-- Left Hero Section: Rural Rajasthan Photography with Editorial Headline -->
       <section class="hero-left-section" aria-label="Mission Introduction">
         <div class="hero-text-container">
           <div class="hero-accent-bar" aria-hidden="true"></div>
@@ -943,11 +941,9 @@
         </div>
       </section>
 
-      <!-- Right Column: Registration Card (Compact, zero scrolling) -->
       <section class="registration-card-section" aria-label="Registration Form Area">
         <div class="registration-card" id="registrationCard">
 
-          <!-- Clean 2-Step Indicator -->
           <div class="step-indicator-wrapper" aria-label="Registration Step 1 of 2">
             <div class="step-item active">
               <span class="step-badge" aria-hidden="true">1</span>
@@ -960,15 +956,12 @@
             </div>
           </div>
 
-          <!-- Card Header -->
           <div class="card-header">
-            <h2 class="card-title">Create your BodhSetu account</h2>
+            <h2 class="card-title">Create your SancharSaarthi account</h2>
           </div>
 
-          <!-- Registration Form -->
           <form class="signup-form" id="signupForm" novalidate>
 
-            <!-- 1. Full name -->
             <div class="form-group">
               <label for="fullNameInput" class="form-field-label">
                 <span>Full name <span class="required-star">*</span></span>
@@ -993,7 +986,6 @@
               <div class="field-error-text" id="fullNameError">Please enter your full name.</div>
             </div>
 
-            <!-- 2. Unified Email or Mobile number -->
             <div class="form-group">
               <label for="contactInput" class="form-field-label">
                 <span>Email or Mobile number <span class="required-star">*</span></span>
@@ -1019,7 +1011,6 @@
               <div class="field-error-text" id="contactError">Please enter a valid email address or 10-digit mobile number.</div>
             </div>
 
-            <!-- 3. Password with Visibility Icon -->
             <div class="form-group">
               <label for="passwordInput" class="form-field-label">
                 <span>Password <span class="required-star">*</span></span>
@@ -1060,7 +1051,6 @@
               <div class="field-error-text" id="passwordError">Password must be at least 6 characters.</div>
             </div>
 
-            <!-- 4. Searchable State / Union Territory Control -->
             <div class="form-group">
               <label for="stateSearchInput" class="form-field-label">
                 <span>State / Union Territory <span class="required-star">*</span></span>
@@ -1089,7 +1079,6 @@
                 </div>
                 <div class="field-error-text" id="stateError">Please select your state or union territory.</div>
 
-                <!-- Dropdown list with filterable options -->
                 <div class="state-dropdown-panel" id="stateDropdownPanel">
                   <div class="state-option-group-title">States</div>
                   <div class="state-option-item" data-value="Andhra Pradesh">Andhra Pradesh</div>
@@ -1134,7 +1123,6 @@
               </div>
             </div>
 
-            <!-- Primary Action Button: Continue -->
             <button type="submit" class="submit-button" id="continueBtn">
               <span>Continue</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
@@ -1142,7 +1130,6 @@
 
           </form>
 
-          <!-- Card Footer Details -->
           <div class="card-footer">
             <div class="signin-prompt">
               <span>Already have an account?</span>
@@ -1157,7 +1144,6 @@
 
   </div>
 
-  <!-- Page 1 Logic: Validation, Dropdown Filtering & Data Persistence -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const signupForm = document.getElementById('signupForm');
@@ -1227,12 +1213,10 @@
           }
         });
 
-        // Hide section titles if empty query doesn't match
         statePanel.querySelectorAll('.state-option-group-title').forEach(title => {
           title.style.display = query.length > 0 ? 'none' : 'block';
         });
 
-        // Track selected state reset if user modifies text
         if (stateSearchInput.value !== selectedState) {
           selectedState = '';
         }
@@ -1257,7 +1241,6 @@
         }
       });
 
-      // 3. Contact Input Validation (Email or 10-digit Phone)
       function validateContact(val) {
         const clean = val.trim();
         if (!clean) return false;
@@ -1274,7 +1257,7 @@
 
       // 4. Restore preserved data from sessionStorage (e.g. when clicking Back from Step 2)
       try {
-        const savedDataStr = sessionStorage.getItem('bodhsetu_step1_data');
+        const savedDataStr = sessionStorage.getItem('sancharsaarthi_step1_data');
         if (savedDataStr) {
           const data = JSON.parse(savedDataStr);
           if (data.fullName) fullNameInput.value = data.fullName;
@@ -1287,7 +1270,7 @@
         } else {
           // Check if contact came from homepage
           const urlParams = new URLSearchParams(window.location.search);
-          const initialContact = urlParams.get('contact') || localStorage.getItem('bodhsetu_login_contact') || '';
+          const initialContact = urlParams.get('contact') || localStorage.getItem('sancharsaarthi_login_contact') || '';
           if (initialContact.trim()) {
             contactInput.value = initialContact.trim();
           }
@@ -1349,8 +1332,8 @@
         };
 
         try {
-          sessionStorage.setItem('bodhsetu_step1_data', JSON.stringify(step1Data));
-          sessionStorage.setItem('bodhsetu_login_contact', contactVal);
+          sessionStorage.setItem('sancharsaarthi_step1_data', JSON.stringify(step1Data));
+          sessionStorage.setItem('sancharsaarthi_login_contact', contactVal);
         } catch (err) {
           console.warn('sessionStorage write error', err);
         }
